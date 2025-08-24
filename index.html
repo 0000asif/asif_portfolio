@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Asif's Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/gallery.css">
+        <!-- AOS CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" />
+
+
+</head>
+
+<body>
+
+    <!-- Topbar -->
+    <div class="topbar ">
+        <div class="max-width mx-auto d-flex justify-content-between align-items-center px-1">
+            <div> <strong>Asif's Portfolio</strong></div>
+            <div>
+                 <button id="shareBtn" class="btn btn-outline-primary text-white py-2 px-3 fw-bold share-trigger">
+                    <i class="bi bi-share-fill me-1"></i>
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Profile Card -->
+    <div class="card card-profile mb-0">
+        <div class="cover-img"></div>
+        <div class="text-center text-white p-3 upper-card">
+            <img id="profilePic" src="images/Asif.jpg" class="profile-pic mb-4"
+                alt="Profile" />
+            <h5>Asif Hossain</h5>
+            <p class="text-white small">Full Stack Web Developer</p>
+            <p>Hello! My name is Asif Hossain, and I’m a professional Web Developer. I have more than 1 years of
+                experience in PHP Laravel Framework. I have acquired the skill and knowledge necessary to make your project a
+                success.</p>
+
+            <div class="d-flex justify-content-center gap-2">
+             <a href="images/Resume_Developer_Asif.pdf" download="Resume_Asif.pdf" class="btn btn-save btn-sm rounded-5 py-2 px-3 bg-orange fw-bold text-white">
+                <i class="bi bi-download me-1"></i> Save to Phone
+            </a>
+                <button id="shareBtnMain" class="btn btn-primary btn-sm rounded-5 py-2 px-3 fw-bold share-trigger">
+                    <i class="bi bi-share-fill me-1"></i> Share to Friend
+                </button>
+            </div>
+
+            <!-- Share Popup Modal -->
+            <div id="sharePopup" class="share-popup" role="dialog" aria-labelledby="sharePopupTitle" tabindex="-1">
+                <div class="share-popup-content">
+                    <h5 id="sharePopupTitle" class="mb-3 text-black">Share My Card</h5>
+                    <div class="position-relative m-3">
+                        <a href="#" download target="_blank">
+                            <img src="images/qrcode.png" alt="QR Code" class="w-50 qrcode p-2" />
+                        </a>
+                        <a href="#" download target="_blank" class="btn btn-sm btn-outline-primary mt-2">
+                            Download QR Code
+                        </a>
+                    </div>
+                    <div class="share-buttons mb-3">
+                        <button class="social-share" data-platform="facebook" aria-label="Share on Facebook" title="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </button>
+                        <button class="social-share" data-platform="twitter" aria-label="Share on Twitter" title="Twitter">
+                            <i class="bi bi-twitter"></i>
+                        </button>
+                        <button class="social-share" data-platform="linkedin" aria-label="Share on LinkedIn" title="LinkedIn">
+                            <i class="bi bi-linkedin"></i>
+                        </button>
+                        <button class="social-share" data-platform="whatsapp" aria-label="Share on WhatsApp" title="WhatsApp">
+                            <i class="bi bi-whatsapp"></i>
+                        </button>
+                    </div>
+
+                    <div class="copy-link-container">
+                        <input type="text" id="shareLinkInput" readonly value="https://example.com/digital-card" aria-label="Shareable link" />
+                        <button id="copyLinkBtn" aria-label="Copy link" title="Copy link">
+                            <i class="bi bi-clipboard"></i>
+                        </button>
+                    </div>
+
+                    <button id="closeSharePopup" class="close-btn" aria-label="Close share dialog">&times;</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Info Section -->
+        <div class="px-4 px-md-5 mt-5 mb-5">
+            <div class="contact-list">
+
+                <div class="contact-item d-flex align-items-center mb-3 p-3 rounded" data-aos="fade-right">
+                    <div class="icon bg-success text-white"><i class="bi bi-telephone-fill"></i></div>
+                    <div class="ms-2">
+                        <div class="fw-semibold">Call</div>
+                        <a href="tel:+8801758040074" class="contact-link text-decoration-none">+8801758040074</a>
+                    </div>
+                </div>
+
+                <div class="contact-item d-flex align-items-center mb-3 p-3 rounded" data-aos="fade-right"
+                    data-aos-delay="100">
+                    <div class="icon bg-success text-white "><i class="bi bi-whatsapp"></i></div>
+                    <div class="ms-2">
+                        <div class="fw-semibold">WhatsApp</div>
+                        <a href="https://wa.me/8801758040074" target="_blank" class="contact-link text-decoration-none">Connect on WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="contact-item d-flex align-items-center mb-3 p-3 rounded" data-aos="fade-right"
+                    data-aos-delay="200">
+                    <div class="icon bg-danger text-white"><i class="bi bi-envelope-fill"></i></div>
+                    <div class="ms-2">
+                        <div class="fw-semibold">Email</div>
+                        <a href="mailto:asasif8899@gmail.com"
+                            class="contact-link text-decoration-none">asasif8899@gmail.com</a>
+                    </div>
+                </div>
+
+                <div class="contact-item d-flex align-items-center mb-3 p-3 rounded" data-aos="fade-right"
+                    data-aos-delay="500">
+                    <div class="icon bg-black text-white"><i class="bi bi-github"></i></div>
+                    <div class="ms-2">
+                        <div class="fw-semibold">GitHub</div>
+                        <a href="https://github.com/0000asif" class="contact-link text-decoration-none">0000asif</a>
+                    </div>
+                </div>
+
+                <div class="contact-item d-flex align-items-center mb-3 p-3 rounded" data-aos="fade-right"
+                    data-aos-delay="300">
+                    <div class="icon bg-primary text-white"><i class="bi bi-globe2"></i></div>
+                    <div class="ms-2">
+                        <div class="fw-semibold">Website</div>
+                        <a href="#" class="contact-link text-decoration-none">asifhossain</a>
+                    </div>
+                </div>
+
+                <div class="contact-item d-flex align-items-center mb-3 p-3 rounded" data-aos="fade-right"
+                    data-aos-delay="400">
+                    <div class="icon bg-primary text-white"><i class="bi bi-facebook"></i></div>
+                    <div class="ms-2">
+                        <div class="fw-semibold">Facebook</div>
+                        <a href="https://www.facebook.com/mdasifraj.moyna" class="contact-link text-decoration-none">View Facebook Profile</a>
+                    </div>
+                </div>
+
+                <div class="contact-item d-flex align-items-center mb-3 p-3 rounded" data-aos="fade-right"
+                    data-aos-delay="600">
+                    <div class="icon bg-danger text-white"><i class="bi bi-youtube"></i></div>
+                    <div class="ms-2">
+                        <div class="fw-semibold">YouTube</div>
+                        <a href="#" class="contact-link text-decoration-none">View YouTube Channel</a>
+                    </div>
+                </div>
+
+                <div class="contact-item d-flex align-items-center mb-3 p-3 rounded" data-aos="fade-right"
+                    data-aos-delay="700">
+                    <div class="icon bg-dark text-white mt-1"><i class="bi bi-geo-alt-fill"></i></div>
+                    <div class="ms-2">
+                        <div class="fw-semibold">Location</div>
+                        <a href="#" class="contact-link text-decoration-none">363, Haji Chan Mia Lane, Modhubag Mor,
+                            Rampura</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+ <!-- Image Gallery -->
+<div class="p-3 mb-5">
+  <h5 class="text-center mb-5" data-aos="fade-down">Image Gallery</h5>
+  <div class="row g-2 gallery">
+    <div class="col-6 gallery-wrapper" data-aos="fade-down" data-aos-delay="100">
+      <img src="images/Screenshot_1.png" class="img-fluid gallery-img" alt="">
+    </div>
+    <div class="col-6 gallery-wrapper" data-aos="fade-down" data-aos-delay="200">
+      <img src="images/Screenshot_2.png" class="img-fluid gallery-img" alt="">
+    </div>
+    <div class="col-6 gallery-wrapper" data-aos="fade-up" data-aos-delay="300">
+      <img src="images/Screenshot_3.png" class="img-fluid gallery-img" alt="">
+    </div>
+    <div class="col-6 gallery-wrapper" data-aos="fade-up" data-aos-delay="400">
+      <img src="images/Screenshot_4.png" class="img-fluid gallery-img" alt="">
+    </div>
+  </div>
+
+  <p class="text-center mt-4 small text-black text-decoration-none">
+    <a href="#" id="viewAll" class="text-black text-decoration-none fw-bold">View All Images</a>
+  </p>
+</div>
+
+
+        <!-- Lightbox Popup -->
+        <div id="lightbox" class="lightbox">
+            <div class="lightbox-container">
+                <div class="popup-header">
+                    <h4>Image Gallery</h4>
+                </div>
+                <span class="close">&times;</span>
+                <img class="lightbox-content" id="lightbox-img">
+                <div class="image-intro" id="image-intro"></div>
+                <a class="prev text-decoration-none"><i class="fa-solid fa-arrow-left"></i></a>
+                <a class="next text-decoration-none"><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <script>
+            // Complete Updated Gallery JavaScript
+            document.addEventListener("DOMContentLoaded", function () {
+                const lightbox = document.getElementById("lightbox");
+                const lightboxImg = document.getElementById("lightbox-img");
+                const imageIntro = document.getElementById("image-intro");
+                const images = document.querySelectorAll(".gallery-img");
+                const viewAll = document.getElementById("viewAll");
+                const closeBtn = document.querySelector(".close");
+                const nextBtn = document.querySelector(".next");
+                const prevBtn = document.querySelector(".prev");
+
+                let currentIndex = 0;
+
+                // Different intro lines for each image
+                const introLines = [
+                    "Sirajganjcity.com District wise Informational Website",
+                    "A Multivendor Multilanguage Ecommcer Project",
+                    "Techgiantpro A Portfolio Website for It Farm",
+                    "somoybarta A newspaper Website"
+                ];
+
+                function showLightbox(index, direction = 'fade') {
+                    currentIndex = index;
+                    lightbox.classList.add('show');
+
+                    // Previous animation classes remove করি
+                    lightboxImg.classList.remove('slide-in-right', 'slide-in-left', 'fade-in');
+
+                    // Force reflow
+                    void lightboxImg.offsetWidth;
+
+                    // Image source এবং intro text change করি
+                    lightboxImg.src = images[currentIndex].src;
+                    imageIntro.textContent = introLines[currentIndex] || "বিশেষ অফার এবং রিওয়ার্ড পেতে আজই যোগ দিন";
+
+                    // Animation class add করি
+                    if (direction === 'next') {
+                        lightboxImg.classList.add('slide-in-right');
+                    } else if (direction === 'prev') {
+                        lightboxImg.classList.add('slide-in-left');
+                    } else {
+                        lightboxImg.classList.add('fade-in');
+                    }
+                }
+
+                // Image এবং hover icon উভয়েই click করা যাবে
+                images.forEach((img, index) => {
+                    img.addEventListener("click", () => showLightbox(index));
+                });
+
+                // Gallery wrapper এ click event (hover icon এর জন্য)
+                document.querySelectorAll('.gallery-wrapper').forEach((wrapper, index) => {
+                    wrapper.addEventListener("click", (e) => {
+                        // Image ছাড়া অথবা hover area তে click করলে
+                        if (e.target === wrapper || e.target.classList.contains('gallery-img')) {
+                            showLightbox(index);
+                        }
+                    });
+                });
+
+                // View all click event
+                viewAll.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    showLightbox(0);
+                });
+
+                // Close button
+                closeBtn.addEventListener("click", () => {
+                    lightbox.classList.remove('show');
+                });
+
+                // Next button with slide effect
+                nextBtn.addEventListener("click", () => {
+                    currentIndex = (currentIndex + 1) % images.length;
+                    showLightbox(currentIndex, 'next');
+                });
+
+                // Previous button with slide effect
+                prevBtn.addEventListener("click", () => {
+                    currentIndex = (currentIndex - 1 + images.length) % images.length;
+                    showLightbox(currentIndex, 'prev');
+                });
+
+                // Keyboard navigation
+                document.addEventListener('keydown', (e) => {
+                    if (lightbox.classList.contains('show')) {
+                        if (e.key === 'Escape') {
+                            lightbox.classList.remove('show');
+                        } else if (e.key === 'ArrowRight') {
+                            nextBtn.click();
+                        } else if (e.key === 'ArrowLeft') {
+                            prevBtn.click();
+                        }
+                    }
+                });
+
+                // Click outside to close
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) {
+                        lightbox.classList.remove('show');
+                    }
+                });
+            });
+        </script>
+
+        <!-- Services  -->
+<div class="p-3 services mb-5">
+   
+  <h5 class="text-center mb-5 services-title fw-bold">Services</h5>
+  <div class="row g-3">
+    <div class="col-6 service-card-container">
+      <div class="card service-card">
+        <div class="card-top-space"></div> <div class="card-text">
+          Web Design 
+        </div>
+      </div>
+    </div>
+    <div class="col-6 service-card-container">
+      <div class="card service-card">
+        <div class="card-top-space"></div>
+        <div class="card-text">
+          Web Development
+        </div>
+      </div>
+    </div>
+    <div class="col-6 service-card-container">
+      <div class="card service-card">
+        <div class="card-top-space"></div>
+        <div class="card-text">
+          Customized Laravel Site
+        </div>
+      </div>
+    </div>
+    <div class="col-6 service-card-container">
+      <div class="card service-card">
+        <div class="card-top-space"></div>
+        <div class="card-text">
+          Wordpress Site
+        </div>
+      </div>
+    </div>
+    <div class="col-6 service-card-container">
+      <div class="card service-card">
+        <div class="card-top-space"></div>
+        <div class="card-text">
+          POS Software
+        </div>
+      </div>
+    </div>
+    <div class="col-6 service-card-container">
+      <div class="card service-card">
+        <div class="card-top-space"></div>
+        <div class="card-text">
+          WEB Based Software
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+        <!-- Contact Form -->
+        <div class="p-3 contact-form mb-5">
+            <h5 class="text-center mb-3 fw-bold">Contact Form</h5>
+            <form id="contactForm">
+                <div class="mb-2">
+                    <input type="text" class="form-control" id="name" placeholder="Name" required />
+                    <div class="error-message" id="nameError">Please enter your name</div>
+                </div>
+                <div class="mb-2">
+                    <input type="email" class="form-control" id="email" placeholder="Email" required />
+                    <div class="error-message" id="emailError">Please enter a valid email</div>
+                </div>
+                <div class="mb-2">
+                    <input type="text" class="form-control" id="mobile" placeholder="Mobile" required />
+                    <div class="error-message" id="mobileError">Please enter a valid mobile number</div>
+                </div>
+                <div class="mb-2">
+                    <textarea class="form-control" id="message" rows="4" placeholder="Type your message" required></textarea>
+                    <div class="error-message" id="messageError">Please enter your message</div>
+                </div>
+                <button type="submit" class="btn bg-white text-black btn-primary border-0 submit-btn w-100 mt-3">
+                    <i class="bi bi-send-fill me-1"></i> Send
+                </button>
+            </form>
+        </div>
+<script>
+     // Form validation
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let isValid = true;
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const mobile = document.getElementById('mobile');
+            const message = document.getElementById('message');
+            
+            // Reset previous errors
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.style.display = 'none';
+            });
+            document.querySelectorAll('.form-control').forEach(el => {
+                el.classList.remove('error', 'success');
+            });
+            
+            // Validate name
+            if (!name.value.trim()) {
+                document.getElementById('nameError').style.display = 'block';
+                name.classList.add('error');
+                isValid = false;
+            } else {
+                name.classList.add('success');
+            }
+            
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email.value.trim() || !emailRegex.test(email.value)) {
+                document.getElementById('emailError').style.display = 'block';
+                email.classList.add('error');
+                isValid = false;
+            } else {
+                email.classList.add('success');
+            }
+            
+            // Validate mobile
+            const mobileRegex = /^[0-9+\-\s()]{10,}$/;
+            if (!mobile.value.trim() || !mobileRegex.test(mobile.value)) {
+                document.getElementById('mobileError').style.display = 'block';
+                mobile.classList.add('error');
+                isValid = false;
+            } else {
+                mobile.classList.add('success');
+            }
+            
+            // Validate message
+            if (!message.value.trim()) {
+                document.getElementById('messageError').style.display = 'block';
+                message.classList.add('error');
+                isValid = false;
+            } else {
+                message.classList.add('success');
+            }
+            
+            if (isValid) {
+                // Show loading state
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = 'Sending...';
+                submitBtn.classList.add('btn-loading');
+                
+                // Simulate form submission
+                setTimeout(() => {
+                    alert('Thank you for your message! I will get back to you soon.');
+                    this.reset();
+                    document.querySelectorAll('.form-control').forEach(el => {
+                        el.classList.remove('success');
+                    });
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.classList.remove('btn-loading');
+                }, 1500);
+            }
+        });
+      
+</script>
+
+
+        <!-- QR Code Section -->
+        <div class="qr-container text-center">
+            <h5 class="qr-title mb-4">Download My QR Code</h5>
+            <div class="position-relative m-3">
+                <a href="images/qrcode.png" download="QRCode_Asif.webp">
+                    <img src="images/qrcode.png" alt="QR Code" class="w-50 qrcode p-2" />
+                </a>
+            </div>
+            <p class="download-text">Hover to preview • Click to download</p>
+        </div>
+
+
+        <script>
+            // Optional: Add click to download functionality
+            document.querySelector('.qrcode').addEventListener('click', function () {
+                // You can add download functionality here
+                console.log('QR Code clicked - Download initiated');
+
+                // Add a temporary scale effect on click
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+
+            // Optional: Add right-click context menu prevention for the QR code
+            document.querySelector('.qrcode').addEventListener('contextmenu', function (e) {
+                e.preventDefault();
+            });
+        </script>
+
+
+
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-100 d-flex align-items-center">
+        <p class="max-width py-1">&copy;2025 <a href="https://www.facebook.com/mdasifraj.moyna" class="text-white">Asif Hossain</a>. All Rights Reserved</p>
+    </footer>
+    <!-- AOS JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/services.js"></script>
+
+     <!-- JavaScript Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // Share Popup Functionality
+        const sharePopup = document.getElementById('sharePopup');
+        const closeBtn = document.getElementById('closeSharePopup');
+        const copyLinkBtn = document.getElementById('copyLinkBtn');
+        const shareLinkInput = document.getElementById('shareLinkInput');
+
+        // URL to share
+        const shareUrl = window.location.href;
+        const shareText = document.title;
+
+        // Set input value
+        shareLinkInput.value = shareUrl;
+
+        // Show popup for all buttons with class 'share-trigger'
+        document.querySelectorAll('.share-trigger').forEach(btn => {
+            btn.addEventListener('click', () => {
+                sharePopup.classList.add('show');
+            });
+        });
+
+        // Close popup
+        closeBtn.addEventListener('click', () => {
+            sharePopup.classList.remove('show');
+        });
+
+        // Close on ESC key
+        document.addEventListener('keydown', e => {
+            if (e.key === "Escape" && sharePopup.classList.contains('show')) {
+                sharePopup.classList.remove('show');
+            }
+        });
+
+        // Social share buttons
+        document.querySelectorAll('.social-share').forEach(button => {
+            button.addEventListener('click', () => {
+                const platform = button.getAttribute('data-platform');
+                let url = '';
+
+                switch (platform) {
+                    case 'facebook':
+                        url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+                        break;
+                    case 'twitter':
+                        url = `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+                        break;
+                    case 'linkedin':
+                        url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
+                        break;
+                    case 'whatsapp':
+                        url = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}%20${encodeURIComponent(shareUrl)}`;
+                        break;
+                }
+
+                window.open(url, 'shareWindow', 'width=600,height=400,scrollbars=no');
+            });
+        });
+
+        // Copy link button with feedback
+        copyLinkBtn.addEventListener('click', () => {
+            shareLinkInput.select();
+            shareLinkInput.setSelectionRange(0, 99999); // for mobile devices
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    copyLinkBtn.innerHTML = '<i class="bi bi-check-lg"></i>';
+                    setTimeout(() => {
+                        copyLinkBtn.innerHTML = '<i class="bi bi-clipboard"></i>';
+                    }, 2000);
+                } else {
+                    alert('Failed to copy link. Please copy manually.');
+                }
+            } catch (err) {
+                alert('Browser does not support copy command.');
+            }
+        });
+
+        // QR code click effect
+        document.querySelector('.qrcode').addEventListener('click', function() {
+            console.log('QR Code clicked - Download initiated');
+            
+            // Add a temporary scale effect on click
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 150);
+        });
+
+        // Optional: Add right-click context menu prevention for the QR code
+        document.querySelector('.qrcode').addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Asif's Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" />
+
+    <style>
+        /* Base Styles */
+        :root {
+            --primary-color: #4e54c8;
+            --secondary-color: #8f94fb;
+            --accent-color: #ff7e5f;
+            --dark-color: #333;
+            --light-color: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #4e54c8, #8f94fb);
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Topbar */
+        .topbar {
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .max-width {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Profile Card */
+        .card-profile {
+            max-width: 800px;
+            margin: 20px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            background: white;
+        }
+        
+        .cover-img {
+            height: 150px;
+            background: linear-gradient(to right, #4e54c8, #8f94fb);
+        }
+        
+        .upper-card {
+            background: linear-gradient(to right, #4e54c8, #8f94fb);
+            margin-top: -75px;
+            position: relative;
+            padding-bottom: 20px !important;
+        }
+        
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .bg-orange {
+            background: linear-gradient(to right, #ff7e5f, #feb47b) !important;
+            border: none;
+        }
+        
+        /* Contact List */
+        .contact-list .contact-item {
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .contact-list .contact-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-color);
+        }
+        
+        .contact-list .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .contact-link {
+            color: #555;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-link:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Gallery */
+        .gallery-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        
+        .gallery-img {
+            transition: all 0.3s ease;
+            border-radius: 10px;
+        }
+        
+        .gallery-wrapper:hover .gallery-img {
+            transform: scale(1.05);
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .lightbox.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+        }
+        
+        .lightbox-container {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            text-align: center;
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .lightbox-content {
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+        }
+        
+        .popup-header {
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            z-index: 2001;
+        }
+        
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 24px;
+            padding: 16px;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2001;
+        }
+        
+        .prev {
+            left: 15px;
+        }
+        
+        .next {
+            right: 15px;
+        }
+        
+        .image-intro {
+            padding: 15px;
+            color: #333;
+            background: #f8f9fa;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        /* Animation classes for lightbox */
+        .slide-in-right {
+            animation: slideInRight 0.3s forwards;
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.3s forwards;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s forwards;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Services */
+        .services-title {
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .services-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, #4e54c8, #8f94fb);
+        }
+        
+        .service-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-top-space {
+            height: 120px;
+            background: linear-gradient(to right, #4e54c8, #8f94fb);
+        }
+        
+        .card-text {
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        /* Contact Form */
+        .contact-form input,
+        .contact-form textarea {
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(78, 84, 200, 0.25);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to right, #4e54c8, #8f94fb);
+            border: none;
+            border-radius: 30px;
+            padding: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* QR Code Section */
+        .qr-container {
+            padding: 30px 15px;
+            background: linear-gradient(to right, #f3f4f6, #e5e7eb);
+            border-radius: 15px;
+            margin: 20px;
+        }
+        
+        .qr-title {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .qrcode {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .qrcode:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .download-text {
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 30px;
+        }
+        
+        footer a {
+            color: #8f94fb;
+            text-decoration: none;
+        }
+        
+        /* Share Popup */
+        .share-popup {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .share-popup.show {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .share-popup-content {
+            background-color: #fefefe;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .social-share {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .social-share:hover {
+            transform: translateY(-3px);
+        }
+        
+        .social-share[data-platform="facebook"] {
+            background: #3b5998;
+        }
+        
+        .social-share[data-platform="twitter"] {
+            background: #1da1f2;
+        }
+        
+        .social-share[data-platform="linkedin"] {
+            background: #0077b5;
+        }
+        
+        .social-share[data-platform="whatsapp"] {
+            background: #25d366;
+        }
+        
+        .copy-link-container {
+            display: flex;
+            margin: 15px 0;
+        }
+        
+        #shareLinkInput {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px 0 0 5px;
+            border-right: none;
+        }
+        
+        #copyLinkBtn {
+            padding: 10px 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        /* Form validation styles */
+        .form-control.error {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+        }
+        
+        .form-control.success {
+            border-color: #28a745;
+            box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+        }
+        
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        
+        /* Loading state */
+        .btn-loading {
+            position: relative;
+            color: transparent !important;
+        }
+        
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin: -10px 0 0 -10px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .profile-pic {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .upper-card {
+                margin-top: -60px;
+            }
+            
+            .prev, .next {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+            
+            .service-card-container {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Topbar -->
+    <div class="topbar ">
+        <div class="max-width mx-auto d-flex justify-content-between align-items-center px-1">
+            <div> <strong>Asif's Portfolio</strong></div>
+            <div>
+                 <button id="shareBtn" class="btn btn-outline-primary text-white py-2 px-3 fw-bold share-trigger">
+                    <i class="bi bi-share-fill me-1"></i>
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Profile Card -->
+    <div class="card card-profile mb-0">
+        <div class="cover-img"></div>
+        <div class="text-center text-white p-3 upper-card">
+            <img id="profilePic" src="images/Asif.jpg" class="profile-pic mb-4"
+                alt="Profile" />
+            <h5>Asif Hossain</h5>
+            <p class="text-white small">Full Stack Web Developer</p>
+            <p>Hello! My name is Asif Hossain, and I’m a professional Web Developer. I have more than 1 years of
+                experience in PHP Laravel Framework. I have acquired the skill and knowledge necessary to make your project a
+                success.</p>
+
+            <div class="d-flex justify-content-center gap-2">
+             <a href="images/Resume_Developer_Asif.pdf" download="Resume_Asif.pdf" class="btn btn-save btn-sm rounded-5 py-2 px-3 bg-orange fw-bold text-white">
+                <i class="bi bi-download me-1"></i> Save to Phone
+            </a>
+                <button id="shareBtnMain" class="btn btn-primary btn-sm rounded-5 py-2 px-3 fw-bold share-trigger">
+                    <i class="bi bi-share-fill me-1"></i> Share to Friend
+                </button>
+            </div>
+
+            <!-- Share Popup Modal -->
+            <div id="sharePopup" class="share-popup" role="dialog" aria-labelledby="sharePopupTitle" tabindex="-1">
+                <div class="share-popup-content">
+                    <h5 id="sharePopupTitle" class="mb-3 text-black">Share My Card</h5>
+                    <div class="position-relative m-3">
+                        <a href="#" download target="_blank">
+                            <img src="images/Adriyan Ayon.webp" alt="QR Code" class="w-50 qrcode p-2" />
+                        </a>
+                        <a href="#" download target="_blank" class="btn btn-sm btn-outline-primary mt-2">
+                            Download QR Code
+                        </a>
+                    </div>
+                    <div class="share-buttons mb-3">
+                        <button class="social-share" data-platform="facebook" aria-label="Share on Facebook" title="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </button>
+                        <button class="social-share" data-platform="twitter" aria-label="Share on Twitter" title="Twitter">
+                            <i class="bi bi-twitter"></i>
+                        </button>
+                        <button class="social-share" data-platform="linkedin" aria-label="Share on LinkedIn" title="LinkedIn">
+                            <i class="bi bi-linkedin"></i>
+                        </button>
+                        <button class="social-share" data-platform="whatsapp" aria-label="Share on WhatsApp" title="WhatsApp">
+                            <i class="bi bi-whatsapp"></i>
+                        </button>
+                    </div>
+
+                    <div class="copy-link-container">
+                        <input type="text" id="shareLinkInput" readonly value="https://example.com/digital-card" aria-label="Shareable link" />
+                        <button id="copyLinkBtn" aria-label="Copy link" title="Copy link">
+                            <i class="bi bi-clipboard"></i>
+                        </button>
+                    </div>
+
+                    <button id="closeSharePopup" class="close-btn" aria-label="Close share dialog">&times;</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Info Section -->
+        <div class="px-4 px-md-5 mt-5 mb-5">
+            <div class="contact-list">
+
+                <div class="contact-item d-flex align-items-center mb-3 p-3 rounded" data-aos="fade-right">
+                    <div class="icon bg-success text-white"><i class="bi bi-telephone-fill"></i></div>
+                    <div class="ms-2">
+                        <div class="fw-semibold">Call</div>
+                        <a href="tel:+8801758040074" class="contact-link text-decoration-none">+8801758040074</a>
+                    </div>
+                </div>
+
+                <div class="contact-item d-flex align-items-center mb-3 p-3 rounded" data-aos="fade-right"
+                    data-aos-delay="100">
+                    <div class="icon bg-success text-white "><i class="bi bi-whatsapp"></i></div>
+                    <div class="ms-2">
+                        <div class="fw-semibold">WhatsApp</div>
+                        <a href="https://wa.me/8801758040074" target="_blank" class="contact-link text-decoration-none">Connect on WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="contact-item d-flex align-items-center mb-3 p-3 rounded" data-aos="fade-right"
+                    data-aos-delay="200">
+                    <div class="icon bg-danger text-white"><i class="bi bi-envelope-fill"></i></div>
+                    <div class="ms-2">
+                        <div class="fw-semibold">Email</div>
+                        <a href="mailto:asasif8899@gmail.com"
+                            class="contact-link text-decoration-none">asasif8899@gmail.com</a>
+                    </div>
+                </div>
+
+                <!-- <div class="contact-item d-flex align-items-center mb-3 p-3 rounded" data-aos="fade-right"
+                    data-aos-delay="300">
+                    <div class="icon bg-primary text-white"><i class="bi bi-globe2"></i></div>
+                    <div class="ms-2">
+                        <div class="fw-semibold">Website</div>
+                        <a href="#" class="contact-link text-decoration-none">www.freelancedigitalit.com</a>
+                    </div>
+                </div> -->
+
+                <div class="contact-item d-flex align-items-center mb-3 p-3 rounded" data-aos="fade-right"
+                    data-aos-delay="400">
+                    <div class="icon bg-primary text-white"><i class="bi bi-facebook"></i></div>
+                    <div class="ms-2">
+                        <div class="fw-semibold">Facebook</div>
+                        <a href="https://www.facebook.com/mdasifraj.moyna" class="contact-link text-decoration-none">View Facebook Profile</a>
+                    </div>
+                </div>
+
+                <div class="contact-item d-flex align-items-center mb-3 p-3 rounded" data-aos="fade-right"
+                    data-aos-delay="500">
+                    <div class="icon bg-black text-white"><i class="bi bi-github"></i></div>
+                    <div class="ms-2">
+                        <div class="fw-semibold">GitHub</div>
+                        <a href="https://github.com/0000asif" class="contact-link text-decoration-none">0000asif</a>
+                    </div>
+                </div>
+
+                <div class="contact-item d-flex align-items-center mb-3 p-3 rounded" data-aos="fade-right"
+                    data-aos-delay="600">
+                    <div class="icon bg-danger text-white"><i class="bi bi-youtube"></i></div>
+                    <div class="ms-2">
+                        <div class="fw-semibold">YouTube</div>
+                        <a href="#" class="contact-link text-decoration-none">View YouTube Channel</a>
+                    </div>
+                </div>
+
+                <div class="contact-item d-flex align-items-center mb-3 p-3 rounded" data-aos="fade-right"
+                    data-aos-delay="700">
+                    <div class="icon bg-dark text-white mt-1"><i class="bi bi-geo-alt-fill"></i></div>
+                    <div class="ms-2">
+                        <div class="fw-semibold">Location</div>
+                        <a href="#" class="contact-link text-decoration-none">363, Haji Chan Mia Lane, Modhubag Mor,
+                            Rampura</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+ <!-- Image Gallery -->
+<div class="p-3 mb-5">
+  <h5 class="text-center mb-5" data-aos="fade-down">Image Gallery</h5>
+  <div class="row g-2 gallery">
+    <div class="col-6 gallery-wrapper" data-aos="fade-down" data-aos-delay="100">
+      <img src="images/Screenshot_1.png" class="img-fluid gallery-img" alt="">
+    </div>
+    <div class="col-6 gallery-wrapper" data-aos="fade-down" data-aos-delay="200">
+      <img src="images/Screenshot_2.png" class="img-fluid gallery-img" alt="">
+    </div>
+    <div class="col-6 gallery-wrapper" data-aos="fade-up" data-aos-delay="300">
+      <img src="images/Screenshot_3.png" class="img-fluid gallery-img" alt="">
+    </div>
+    <div class="col-6 gallery-wrapper" data-aos="fade-up" data-aos-delay="400">
+      <img src="images/Screenshot_4.png" class="img-fluid gallery-img" alt="">
+    </div>
+  </div>
+
+  <p class="text-center mt-4 small text-black text-decoration-none">
+    <a href="#" id="viewAll" class="text-black text-decoration-none fw-bold">View All Images</a>
+  </p>
+</div>
+
+
+        <!-- Lightbox Popup -->
+        <div id="lightbox" class="lightbox">
+            <div class="lightbox-container">
+                <div class="popup-header">
+                    <h4>Image Gallery</h4>
+                </div>
+                <span class="close">&times;</span>
+                <img class="lightbox-content" id="lightbox-img">
+                <div class="image-intro" id="image-intro"></div>
+                <a class="prev text-decoration-none"><i class="fa-solid fa-arrow-left"></i></a>
+                <a class="next text-decoration-none"><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <!-- Services  -->
+<div class="p-3 services mb-5">
+   
+  <h5 class="text-center mb-5 services-title fw-bold">Services</h5>
+  <div class="row g-3">
+    <div class="col-6 service-card-container">
+      <div class="card service-card">
+        <div class="card-top-space"></div> 
+        <div class="card-text">
+          Web Design 
+        </div>
+      </div>
+    </div>
+    <div class="col-6 service-card-container">
+      <div class="card service-card">
+        <div class="card-top-space"></div>
+        <div class="card-text">
+          Web Development
+        </div>
+      </div>
+    </div>
+    <div class="col-6 service-card-container">
+      <div class="card service-card">
+        <div class="card-top-space"></div>
+        <div class="card-text">
+          Customized Laravel Site
+        </div>
+      </div>
+    </div>
+    <div class="col-6 service-card-container">
+      <div class="card service-card">
+        <div class="card-top-space"></div>
+        <div class="card-text">
+          Wordpress Site
+        </div>
+      </div>
+    </div>
+    <div class="col-6 service-card-container">
+      <div class="card service-card">
+        <div class="card-top-space"></div>
+        <div class="card-text">
+          POS Software
+        </div>
+      </div>
+    </div>
+    <div class="col-6 service-card-container">
+      <div class="card service-card">
+        <div class="card-top-space"></div>
+        <div class="card-text">
+          WEB Based Software
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+        <!-- Contact Form -->
+        <div class="p-3 contact-form mb-5">
+            <h5 class="text-center mb-3 fw-bold">Contact Form</h5>
+            <form id="contactForm">
+                <div class="mb-2">
+                    <input type="text" class="form-control" id="name" placeholder="Name" required />
+                    <div class="error-message" id="nameError">Please enter your name</div>
+                </div>
+                <div class="mb-2">
+                    <input type="email" class="form-control" id="email" placeholder="Email" required />
+                    <div class="error-message" id="emailError">Please enter a valid email</div>
+                </div>
+                <div class="mb-2">
+                    <input type="text" class="form-control" id="mobile" placeholder="Mobile" required />
+                    <div class="error-message" id="mobileError">Please enter a valid mobile number</div>
+                </div>
+                <div class="mb-2">
+                    <textarea class="form-control" id="message" rows="4" placeholder="Type your message" required></textarea>
+                    <div class="error-message" id="messageError">Please enter your message</div>
+                </div>
+                <button type="submit" class="btn bg-white text-black btn-primary border-0 submit-btn w-100 mt-3">
+                    <i class="bi bi-send-fill me-1"></i> Send
+                </button>
+            </form>
+        </div>
+
+        <!-- QR Code Section -->
+        <div class="qr-container text-center">
+            <h5 class="qr-title mb-4">Download My QR Code</h5>
+            <div class="position-relative m-3">
+                <a href="images/Adriyan Ayon.webp" download="QRCode_Asif.webp">
+                    <img src="images/Adriyan Ayon.webp" alt="QR Code" class="w-50 qrcode p-2" />
+                </a>
+            </div>
+            <p class="download-text">Hover to preview • Click to download</p>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-100 d-flex align-items-center">
+        <p class="max-width py-1">&copy;2025 <a href="" class="text-white">Asif Hossain</a>. All Rights Reserved</p>
+    </footer>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // Gallery Functionality
+        document.addEventListener("DOMContentLoaded", function () {
+            const lightbox = document.getElementById("lightbox");
+            const lightboxImg = document.getElementById("lightbox-img");
+            const imageIntro = document.getElementById("image-intro");
+            const images = document.querySelectorAll(".gallery-img");
+            const viewAll = document.getElementById("viewAll");
+            const closeBtn = document.querySelector(".close");
+            const nextBtn = document.querySelector(".next");
+            const prevBtn = document.querySelector(".prev");
+
+            let currentIndex = 0;
+
+            // Different intro lines for each image
+            const introLines = [
+                "Sirajganjcity.com District wise Informational Website",
+                "A Multivendor Multilanguage Ecommcer Project",
+                "Techgiantpro A Portfolio Website for It Farm",
+                "somoybarta A newspaper Website"
+            ];
+
+            function showLightbox(index, direction = 'fade') {
+                currentIndex = index;
+                lightbox.classList.add('show');
+
+                // Remove previous animation classes
+                lightboxImg.classList.remove('slide-in-right', 'slide-in-left', 'fade-in');
+
+                // Force reflow
+                void lightboxImg.offsetWidth;
+
+                // Change image source and intro text
+                lightboxImg.src = images[currentIndex].src;
+                imageIntro.textContent = introLines[currentIndex] || "Special offers and rewards - join today!";
+
+                // Add animation class
+                if (direction === 'next') {
+                    lightboxImg.classList.add('slide-in-right');
+                } else if (direction === 'prev') {
+                    lightboxImg.classList.add('slide-in-left');
+                } else {
+                    lightboxImg.classList.add('fade-in');
+                }
+            }
+
+            // Image click event
+            images.forEach((img, index) => {
+                img.addEventListener("click", () => showLightbox(index));
+            });
+
+            // View all click event
+            viewAll.addEventListener("click", (e) => {
+                e.preventDefault();
+                showLightbox(0);
+            });
+
+            // Close button
+            closeBtn.addEventListener("click", () => {
+                lightbox.classList.remove('show');
+            });
+
+            // Next button with slide effect
+            nextBtn.addEventListener("click", () => {
+                currentIndex = (currentIndex + 1) % images.length;
+                showLightbox(currentIndex, 'next');
+            });
+
+            // Previous button with slide effect
+            prevBtn.addEventListener("click", () => {
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                showLightbox(currentIndex, 'prev');
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (lightbox.classList.contains('show')) {
+                    if (e.key === 'Escape') {
+                        lightbox.classList.remove('show');
+                    } else if (e.key === 'ArrowRight') {
+                        nextBtn.click();
+                    } else if (e.key === 'ArrowLeft') {
+                        prevBtn.click();
+                    }
+                }
+            });
+
+            // Click outside to close
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    lightbox.classList.remove('show');
+                }
+            });
+        });
+
+        // Share Popup Functionality
+        const sharePopup = document.getElementById('sharePopup');
+        const closeBtnShare = document.getElementById('closeSharePopup');
+        const copyLinkBtn = document.getElementById('copyLinkBtn');
+        const shareLinkInput = document.getElementById('shareLinkInput');
+
+        // URL to share
+        const shareUrl = window.location.href;
+        const shareText = document.title;
+
+        // Set input value
+        shareLinkInput.value = shareUrl;
+
+        // Show popup for all buttons with class 'share-trigger'
+        document.querySelectorAll('.share-trigger').forEach(btn => {
+            btn.addEventListener('click', () => {
+                sharePopup.classList.add('show');
+            });
+        });
+
+        // Close popup
+        closeBtnShare.addEventListener('click', () => {
+            sharePopup.classList.remove('show');
+        });
+
+        // Close on ESC key
+        document.addEventListener('keydown', e => {
+            if (e.key === "Escape" && sharePopup.classList.contains('show')) {
+                sharePopup.classList.remove('show');
+            }
+        });
+
+        // Social share buttons
+        document.querySelectorAll('.social-share').forEach(button => {
+            button.addEventListener('click', () => {
+                const platform = button.getAttribute('data-platform');
+                let url = '';
+
+                switch (platform) {
+                    case 'facebook':
+                        url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+                        break;
+                    case 'twitter':
+                        url = `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+                        break;
+                    case 'linkedin':
+                        url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
+                        break;
+                    case 'whatsapp':
+                        url = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}%20${encodeURIComponent(shareUrl)}`;
+                        break;
+                }
+
+                window.open(url, 'shareWindow', 'width=600,height=400,scrollbars=no');
+            });
+        });
+
+        // Copy link button with feedback
+        copyLinkBtn.addEventListener('click', () => {
+            shareLinkInput.select();
+            shareLinkInput.setSelectionRange(0, 99999); // for mobile devices
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    copyLinkBtn.innerHTML = '<i class="bi bi-check-lg"></i>';
+                    setTimeout(() => {
+                        copyLinkBtn.innerHTML = '<i class="bi bi-clipboard"></i>';
+                    }, 2000);
+                } else {
+                    alert('Failed to copy link. Please copy manually.');
+                }
+            } catch (err) {
+                alert('Browser does not support copy command.');
+            }
+        });
+
+        // Form validation
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let isValid = true;
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const mobile = document.getElementById('mobile');
+            const message = document.getElementById('message');
+            
+            // Reset previous errors
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.style.display = 'none';
+            });
+            document.querySelectorAll('.form-control').forEach(el => {
+                el.classList.remove('error', 'success');
+            });
+            
+            // Validate name
+            if (!name.value.trim()) {
+                document.getElementById('nameError').style.display = 'block';
+                name.classList.add('error');
+                isValid = false;
+            } else {
+                name.classList.add('success');
+            }
+            
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email.value.trim() || !emailRegex.test(email.value)) {
+                document.getElementById('emailError').style.display = 'block';
+                email.classList.add('error');
+                isValid = false;
+            } else {
+                email.classList.add('success');
+            }
+            
+            // Validate mobile
+            const mobileRegex = /^[0-9+\-\s()]{10,}$/;
+            if (!mobile.value.trim() || !mobileRegex.test(mobile.value)) {
+                document.getElementById('mobileError').style.display = 'block';
+                mobile.classList.add('error');
+                isValid = false;
+            } else {
+                mobile.classList.add('success');
+            }
+            
+            // Validate message
+            if (!message.value.trim()) {
+                document.getElementById('messageError').style.display = 'block';
+                message.classList.add('error');
+                isValid = false;
+            } else {
+                message.classList.add('success');
+            }
+            
+            if (isValid) {
+                // Show loading state
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = 'Sending...';
+                submitBtn.classList.add('btn-loading');
+                
+                // Simulate form submission
+                setTimeout(() => {
+                    alert('Thank you for your message! I will get back to you soon.');
+                    this.reset();
+                    document.querySelectorAll('.form-control').forEach(el => {
+                        el.classList.remove('success');
+                    });
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.classList.remove('btn-loading');
+                }, 1500);
+            }
+        });
+
+        // QR code click effect
+        document.querySelector('.qrcode').addEventListener('click', function() {
+            // Add a temporary scale effect on click
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 150);
+        });
+
+        // Optional: Add right-click context menu prevention for the QR code
+        document.querySelector('.qrcode').addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
